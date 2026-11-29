@@ -28,7 +28,7 @@ class Home extends CI_Controller {
 			$info['userpwd'] = md5($data['newPassword']);
 			$info['mobile']  = $data['buyerMobile'];
 			$info['name']    = $data['buyerName'];
-			$this->mysql_model->get_count(ADMIN,'(uid<>'.$this->jxcsys['uid'].') and mobile='.$info['mobile'].'') >0 && str_alert(-1,'该手机号已被使用,请更换手机号码'); 
+			$this->mysql_model->get_count(ADMIN,'(uid<>'.$this->jxcsys['uid'].') and mobile="'.$info['mobile'].'"') >0 && str_alert(-1,'该手机号已被使用,请更换手机号码'); 
 		    $sql = $this->mysql_model->update(ADMIN,$info,'(uid='.$this->jxcsys['uid'].')');
 			if ($sql) {
 				$this->common_model->logs('密码修改成功 UID：'.$this->jxcsys['uid'].' 真实姓名改为：'.$info['name']);
